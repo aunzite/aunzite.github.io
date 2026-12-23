@@ -1,0 +1,44 @@
+/* Glass: near-black, white words, one blue. The glass is the only decoration. */
+:root{--bg:#06080c;--ink:#eef3f8;--soft:#9aa8b8;--blue:#2f8cf0;--line:#1c2530;--pad:clamp(20px,3.4vw,56px)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 19px/1.55 "Hanken Grotesk",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:balance}p{text-wrap:pretty;max-width:60ch}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;gap:20px;padding:24px var(--pad);font-size:17px;view-transition-name:head}
+nav{display:flex;gap:28px}.u,header a,.text a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease-out;padding:4px 0}.u,.text a,header [aria-current]{background-size:100% 1px}header a:hover{background-size:100% 1px}.u:hover,.text a:hover{background-size:0 1px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.full{position:relative;height:100svh;min-height:580px;overflow:hidden}
+.name{position:absolute;z-index:2;inset:auto var(--pad) clamp(28px,5vh,52px);display:grid;grid-template-columns:1fr minmax(260px,410px);gap:32px;align-items:end}
+.name h1{font-size:clamp(84px,18.5vw,330px);line-height:.8;letter-spacing:-.055em;margin-left:-.05em}.name p{font-size:20px;line-height:1.4}.name .u{display:inline-block;margin-top:12px;font-weight:500}
+.rise{display:block;overflow:hidden;padding:.04em .04em .14em 0;margin-bottom:-.14em}.rise>span{display:inline-block;animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}@keyframes rise{from{transform:translateY(105%)}}
+/* projects: the names sit on the glass, hovering changes what is behind it */
+.dim::after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(6,8,12,.78) 55%)}
+.list{position:absolute;z-index:2;inset:auto var(--pad) clamp(28px,5vh,52px);display:grid}
+.list a{display:grid;grid-template-columns:1fr minmax(200px,410px);gap:4px 32px;align-items:end;padding:10px 0;transition:opacity .2s}.list h2{font-size:clamp(46px,9.6vw,168px);line-height:.98;transition:transform .28s cubic-bezier(.2,.8,.2,1)}.list p{padding-bottom:.9em;font-size:18px;line-height:1.4}
+@media(hover:hover){.list:has(h2:hover,p:hover):not(:has(.more:hover)) a:not(:hover){opacity:.42}.list a:hover h2{transform:translateX(.12em)}}
+/* project and about pages */
+.top{position:relative;height:clamp(420px,74svh,780px);overflow:hidden}.top.low{height:clamp(320px,48svh,520px)}.top h1{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:28px;font-size:clamp(58px,13vw,230px);line-height:.86;letter-spacing:-.055em;margin-left:-.04em}
+.text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(28px,5vw,90px);padding:clamp(48px,6vw,96px) var(--pad) 0}.text h2{font-size:clamp(26px,2.6vw,40px);letter-spacing:-.03em;line-height:1.1}.text p+p{margin-top:1em}.text .lead{font-size:clamp(24px,2.5vw,38px);line-height:1.28;letter-spacing:-.018em;max-width:30ch}
+.facts{list-style:none;padding:0}.facts li{display:grid;grid-template-columns:1.3fr 1fr;gap:2px 28px;padding:16px 0;border-top:1px solid var(--line)}.facts li>:last-child{color:var(--soft)}
+/* a picture whose colours leak into the page, the way YouTube's ambient mode does */
+.leak{position:relative;margin:clamp(70px,9vw,150px) auto;width:min(1120px,100% - 2*var(--pad))}.leak img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.leak .light{position:absolute;inset:-22% -14%;width:128%;height:144%;max-width:none;padding:9.5% 7%;filter:blur(38px) saturate(1.5);opacity:.75}
+.leak .glow{position:absolute;inset:-22% -14%;--r:repeating-linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 6.5%,#000 6.6%);--x:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);--y:linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask:var(--r),var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--r),var(--x),var(--y);mask-composite:intersect;pointer-events:none}.leak .glow .light{inset:0;width:100%;height:100%}
+.leak .pic{position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:clamp(70px,9vw,140px) var(--pad) 0;padding:26px 0 40px;border-top:1px solid var(--line)}.last>a:last-child{font-size:clamp(24px,5.2vw,84px);letter-spacing:-.045em;line-height:1;font-weight:500;transition:color .2s;text-align:right}.last>a:last-child:hover{color:var(--blue)}
+/* home: everything in the middle, scrolling moves on to projects */
+.home{touch-action:pinch-zoom}.home::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 54%,rgba(6,8,12,.62),transparent)}
+.home .name{inset:0 var(--pad);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center}.home h1{margin:0 0 14px;font-size:clamp(84px,17vw,300px)}.home .rise{padding-left:.04em}.home p{max-width:50ch;text-wrap:balance}.home .name .u{margin-top:4px}
+/* blog */
+.posts{list-style:none;padding:clamp(40px,5vw,80px) var(--pad) 80px}.posts a{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}.posts h2{font-size:clamp(28px,4vw,60px);transition:color .2s}.posts a:hover h2{color:var(--blue)}.posts span,.when{color:var(--soft);white-space:nowrap}
+.top.post h1{font-size:clamp(44px,7.4vw,124px);line-height:.95;max-width:16ch}
+article{max-width:calc(680px + 2*var(--pad));width:100%;margin:0 auto;padding:clamp(40px,5vw,72px) var(--pad) 0;font-size:20px;line-height:1.65}article>*+*{margin-top:1.15em}article h2{font-size:30px;letter-spacing:-.03em;line-height:1.15;margin-top:1.7em}article a{text-decoration:underline;text-underline-offset:4px}article a:hover{color:var(--blue)}article ul{padding-left:1.1em}article blockquote{font-size:26px;line-height:1.35;letter-spacing:-.015em}article code,article pre{font:16px/1.5 Consolas,monospace;background:#111822}article code{padding:2px 6px;overflow-wrap:anywhere}article pre{padding:18px;overflow-x:auto}article img{display:block;max-width:100%}
+/* jobs: click one to read what I did */
+.jobs{border-bottom:1px solid var(--line)}.jobs summary{display:grid;grid-template-columns:1.3fr 1fr 20px;gap:2px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--line);cursor:pointer;list-style:none;transition:color .2s}.jobs summary::-webkit-details-marker{display:none}.jobs summary:hover{color:var(--blue)}.jobs summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.jobs summary>:nth-child(2){color:var(--soft)}
+.jobs summary::after{content:"";width:13px;height:13px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat;transition:background-size .2s}.jobs [open]>summary::after{background-size:100% 1.5px,1.5px 0}
+.jobs p{padding:0 48px 24px 0}.jobs p>span{display:block;color:var(--soft)}
+.text.one{grid-template-columns:1fr}.links{display:flex;gap:28px}.list .more{padding:14px 0 0;max-width:none;text-align:right}.go,.list .more .go{display:inline-block;padding:14px 26px;border:1px solid #4a5a6c;border-radius:999px;font-size:18px;font-weight:500;line-height:1.2;transition:background .2s,border-color .2s}.go:hover,.go:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:760px){.name,.text,.list a{grid-template-columns:1fr}.name{gap:20px}.name h1{font-size:25vw}.posts a{flex-direction:column}.list p{padding:0 0 10px}.list h2{font-size:15vw}nav{gap:20px}.facts li{grid-template-columns:1fr}.jobs summary{grid-template-columns:1fr 20px}.jobs summary>:nth-child(2){grid-row:2}.top.low{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}@view-transition{navigation:none}}
